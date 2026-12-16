@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starforge Station — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>STARFORGE STATION</h1>
+        <p>Spot the difference · the scanner duplicated every deck scan — with glitches</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hud-box"><span class="hud-label">SCORE</span><strong id="score">0</strong></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><strong id="clock">3:00</strong></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><strong id="streak">×0</strong></div>
+      <div class="hud-box"><span class="hud-label">STARS</span><strong id="stars">☆☆☆</strong></div>
+    </div>
+  </header>
+
+  <nav id="deck-tabs" aria-label="Decks">
+    <button type="button" class="deck-tab" data-deck="0">1 · Docking Bay</button>
+    <button type="button" class="deck-tab" data-deck="1">2 · Hydroponics Dome</button>
+    <button type="button" class="deck-tab" data-deck="2">3 · Command Bridge</button>
+    <span id="deck-note">Ten glitches hide in each duplicated scan.</span>
+  </nav>
+
+  <main id="stage">
+    <section class="panel" aria-label="Original scan">
+      <div class="panel-head"><span class="panel-tag tag-a">ORIGINAL SCAN</span><span class="panel-name" id="name-a">Docking Bay</span></div>
+      <div class="canvas-wrap" id="wrap-a">
+        <canvas id="canvas-a" width="1040" height="780"></canvas>
+        <div class="reticle" id="reticle-a" hidden></div>
+      </div>
+    </section>
+
+    <aside id="counter" aria-live="polite">
+      <div class="counter-label">STILL<br>HIDDEN</div>
+      <div id="remaining">10</div>
+      <div class="counter-sub">of 10 glitches</div>
+      <div id="found-dots" aria-hidden="true"></div>
+      <button type="button" id="hint-btn">◉ Hint <span>H</span><small id="hint-left">3 left · −50</small></button>
+      <button type="button" id="blink-btn">◐ Blink compare <span>B</span><small id="blink-left">3 left · −40</small></button>
+      <button type="button" id="pause-btn">❚❚ Pause <span>P</span></button>
+      <button type="button" id="restart-btn">↻ Restart <span>R</span></button>
+    </aside>
+
+    <section class="panel" aria-label="Duplicated scan">
+      <div class="panel-head"><span class="panel-tag tag-b">DUPLICATED SCAN</span><span class="panel-name" id="name-b">Docking Bay</span></div>
+      <div class="canvas-wrap" id="wrap-b">
+        <canvas id="canvas-b" width="1040" height="780"></canvas>
+        <div class="reticle" id="reticle-b" hidden></div>
+      </div>
+    </section>
+
+    <div id="banner" hidden>
+      <div id="banner-card">
+        <div id="banner-kicker">DECK CLEARED</div>
+        <h2 id="banner-title">Scan restored</h2>
+        <p id="banner-text"></p>
+        <div id="banner-stars">★★★</div>
+        <button type="button" id="banner-btn">Next deck →</button>
+      </div>
+    </div>
+    <div id="paused-veil" hidden><div>❚❚ PAUSED<small>Press P to resume — the scans are covered</small></div></div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="log" aria-live="polite">Click a glitch in either scan. Found glitches are ringed in both.</div>
+    <div id="checklist" aria-label="Glitches found"></div>
+    <div id="keys">Click / tap · Arrows+Enter mark · Tab switch scan · H hint · B blink · P pause · R restart · M mute</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
